@@ -1,0 +1,135 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter+Tight:wght@400;500;600;700&display=swap');
+
+:root {
+  /* Overlay layers */
+  --z-overlay: 400;
+
+  --z-spotlight: 1000; /* Tutorial spotlights/guided help */
+
+  /* System layers */
+  --z-critical: 2000; /* Critical system notifications */
+
+  /* spacing */
+  --spacing-1: 0.25rem;
+  --spacing-2: 0.5rem;
+  --spacing-3: 0.75rem;
+  --spacing-4: 1rem;
+  --spacing-6: 1.5rem;
+  --spacing-8: 2rem;
+  --spacing-12: 3rem;
+  --spacing-16: 4rem;
+  --spacing-20: 5rem;
+}
+
+:root {
+  color-scheme: light;
+  --background: #f8f6f3;
+  --foreground: #292531;
+  --surface: #f0ede9;
+  --surface-foreground: #292531;
+  --sidebar: #f1eeea;
+  --sidebar-foreground: #393342;
+  --card: #fffdfa;
+  --card-foreground: #292531;
+  --popup: #fffdfa;
+  --popup-foreground: #292531;
+  --primary: #7656a8;
+  --primary-foreground: #ffffff;
+  --secondary: #eee8f5;
+  --secondary-foreground: #62458e;
+  --accent: #f0e9f8;
+  --accent-foreground: #64498d;
+  --muted: #efedea;
+  --muted-foreground: #827d88;
+  --success: #5f927d;
+  --success-foreground: #ffffff;
+  --error: #bd7479;
+  --error-foreground: #ffffff;
+  --warning: #b88c58;
+  --warning-foreground: #ffffff;
+  --info: #6c8fa5;
+  --info-foreground: #ffffff;
+  --info-hover: #5c7e94;
+  --info-active: #4c6c81;
+  --border: #e8e2dc;
+  --font-family-base: 'Inter Tight', sans-serif;
+  --font-family-display: 'Fraunces', serif;
+  --font-family-monospace: ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-family-cursive: cursive;
+  --shadow: 0 2px 8px rgba(53, 42, 67, .035);
+  --shadow-md: 0 10px 28px rgba(53, 42, 67, .07);
+  --shadow-lg: 0 22px 60px rgba(53, 42, 67, .12);
+  --shadow-focus: 0 0 0 3px rgba(118, 86, 168, .18);
+  --radius-sm: 9px;
+  --radius: 14px;
+  --radius-md: 19px;
+  --radius-lg: 26px;
+  --radius-full: 9999px;
+  --animation-duration-fast: 120ms;
+  --animation-duration-normal: 200ms;
+  --animation-duration-slow: 320ms;
+  --chart-color-1: #7656a8;
+  --chart-color-2: #a88bc9;
+  --chart-color-3: #d4a68f;
+  --chart-color-4: #7da69a;
+  --chart-color-5: #b4aab8;
+}
+
+html.dark, body.dark { background: #19171e; color: #f1edf4; }
+.dark {
+  color-scheme: dark;
+  --background: #19171e;
+  --foreground: #f1edf4;
+  --surface: #211e27;
+  --surface-foreground: #f1edf4;
+  --sidebar: #1d1a23;
+  --sidebar-foreground: #e8e1ed;
+  --card: #25212c;
+  --card-foreground: #f1edf4;
+  --popup: #302a38;
+  --popup-foreground: #f1edf4;
+  --primary: #b49ada;
+  --primary-foreground: #241c30;
+  --secondary: #382e46;
+  --secondary-foreground: #e1d4f1;
+  --accent: #3a3048;
+  --accent-foreground: #e0d1f2;
+  --muted: #302c35;
+  --muted-foreground: #aaa1b2;
+  --success: #83b49d;
+  --success-foreground: #17251f;
+  --error: #d9959b;
+  --error-foreground: #2c171b;
+  --warning: #d4ad7b;
+  --warning-foreground: #2b2114;
+  --info: #91b3c8;
+  --info-foreground: #17232b;
+  --info-hover: #a6c4d5;
+  --info-active: #7da4ba;
+  --border: #3a3441;
+  --shadow: 0 2px 8px rgba(0, 0, 0, .2);
+  --shadow-md: 0 10px 28px rgba(0, 0, 0, .25);
+  --shadow-lg: 0 22px 60px rgba(0, 0, 0, .35);
+  --shadow-focus: 0 0 0 3px rgba(180, 154, 218, .2);
+  --chart-color-1: #b49ada;
+  --chart-color-2: #a88bc9;
+  --chart-color-3: #d4a68f;
+  --chart-color-4: #7da69a;
+  --chart-color-5: #b4aab8;
+}
+
+/* MoodShift's midnight-lavender finish: dark surfaces remain soft, not stark. */
+html.dark, body.dark { background: #191520; color: #f4edf8; }
+body { transition: background-color 180ms ease, color 180ms ease; }
+body.dark input, body.dark textarea, body.dark select {
+  color: var(--foreground);
+  background-color: var(--surface);
+  border-color: var(--border);
+}
+body.dark input::placeholder, body.dark textarea::placeholder { color: var(--muted-foreground); }
+body.dark button { -webkit-tap-highlight-color: transparent; }
+body.dark ::selection { background: #72558f; color: #fff; }
+body.dark ::-webkit-scrollbar { width: 10px; height: 10px; }
+body.dark ::-webkit-scrollbar-track { background: #1d1924; }
+body.dark ::-webkit-scrollbar-thumb { background: #51445f; border: 2px solid #1d1924; border-radius: 20px; }
+body.dark :focus-visible { outline-color: #c6a7ec; }
