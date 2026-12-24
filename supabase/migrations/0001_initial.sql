@@ -95,8 +95,8 @@ create policy "own habits" on public.habits for all to authenticated using (auth
 create policy "own habit logs" on public.habit_logs for all to authenticated using (auth.uid() = user_id) with check (auth.uid() = user_id);
 
 create policy "public rooms readable" on public.rooms for select to authenticated using (visibility = 'public' or created_by = auth.uid() or exists (select 1 from public.room_members m where m.room_id = id and m.user_id = auth.uid()));
-create policy "members can read memberships" on public.room_members for select to authenticated using (user_id = auth.uid() or exists (select 1 from public.room_members m where m.room_id = room_id and m.user_id = auth.uid()));
-create policy "users join rooms" on public.room_members for insert to authenticated with check (user_id = auth.uid());
+create policy "users read own memberships" on public.room_members for select to authenticated using (user_id = auth.uid());
+create policy "users join public rooms" on public.room_members for insert to authenticated with check (user_id = auth.uid() and exists (select 1 from public.rooms r where r.id = room_id and (r.visibility = 'public' or r.created_by = auth.uid())));
 create policy "members read room messages" on public.room_messages for select to authenticated using (exists (select 1 from public.room_members m where m.room_id = room_id and m.user_id = auth.uid()));
 create policy "members send room messages" on public.room_messages for insert to authenticated with check (user_id = auth.uid() and exists (select 1 from public.room_members m where m.room_id = room_id and m.user_id = auth.uid()));
 
