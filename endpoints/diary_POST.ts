@@ -1,0 +1,6 @@
+import superjson from "superjson";
+import {schema} from "./diary_POST.schema";
+import {db} from "../helpers/db";
+import {getServerUserSession} from "../helpers/getServerUserSession";
+import {NotAuthenticatedError} from "../helpers/getSetServerSession";
+export async function handle(request:Request){try{const {user}=await getServerUserSession(request);const input=schema.parse(superjson.parse(await request.text()));const entry=await db.insertInto("diaryEntries").values({userId:String(user.id),title:input.title,content:input.content}).returning(["id","title","content","createdAt","updatedAt"]).executeTakeFirstOrThrow();return new Response(superjson.stringify({entry:{...entry,id:String(entry.id)}}),{headers:{"Content-Type":"application/json","Cache-Control":"private, no-store"}})}catch(error){const status=error instanceof NotAuthenticatedError?401:error instanceof Error&&error.name==="ZodError"?400:500;const message=status===401?"Please sign in to save a private diary entry.":status===400?"Check your entry and try again.":"Could not save your diary entry.";return new Response(superjson.stringify({error:message}),{status,headers:{"Content-Type":"application/json","Cache-Control":"no-store"}})}}
